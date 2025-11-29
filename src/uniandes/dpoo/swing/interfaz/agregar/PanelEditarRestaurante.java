@@ -1,6 +1,5 @@
 package uniandes.dpoo.swing.interfaz.agregar;
 
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 
 import javax.swing.JComboBox;
@@ -28,18 +27,25 @@ public class PanelEditarRestaurante extends JPanel
 
     public PanelEditarRestaurante( )
     {
-        // Crea el campo para el nombre con una etiqueta al frente
-        // TODO completar
+    	
+    	 setLayout( new GridLayout( 3, 2 ) );
+    	 
+    	 JLabel labNombre = new JLabel( "Nombre: " );
+    	 txtNombre = new JTextField( 14 );
+    	 
+    	 JLabel labCalificacion = new JLabel( "Calificación" );
+    	 cbbCalificacion = new JComboBox<>(new String[]{ "1", "2", "3", "4", "5" });
+    	
+    	 JLabel labVisitado = new JLabel( "Visitado: " );
+    	 cbbVisitado = new JComboBox<>( new String[] { "No", "Sí" });
 
-        // Crea el selector para la calificación con una etiqueta al frente
-        // TODO completar
-
-        // Crea el selector para indicar si ya ha sido visitado, con una etiqueta al frente
-        // TODO completar
-
-        // Agregar todos los elementos al panel
-        // TODO completar
-
+    	 add( labNombre );
+    	 add( txtNombre );
+    	 add( labCalificacion );
+    	 add( cbbCalificacion );
+    	 add( labVisitado );
+    	 add( cbbVisitado );
+    	
     }
 
     /**
@@ -48,8 +54,8 @@ public class PanelEditarRestaurante extends JPanel
      */
     public boolean getVisitado( )
     {
-        // TODO completar
-        return false;
+    	
+    	return cbbVisitado.getSelectedItem().equals("Sí");
     }
 
     /**
@@ -68,7 +74,6 @@ public class PanelEditarRestaurante extends JPanel
      */
     public String getNombre( )
     {
-        // TODO completar
-        return "";
+        return txtNombre.getText();
     }
 }

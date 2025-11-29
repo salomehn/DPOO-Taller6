@@ -48,13 +48,34 @@ public class VentanaMapa extends JFrame implements ActionListener
 
     public VentanaMapa( VentanaPrincipal ventanaPrincipal, List<Restaurante> restaurantes )
     {
-        this.ventanaPrincipal = ventanaPrincipal;
+    	this.ventanaPrincipal = ventanaPrincipal;
 
-        // Agrega el panel donde se muestra el mapa
-        // TODO completar
+	    setLayout( new BorderLayout( ) );
 
-        // Agrega el panel con los RadioButtons y los configura
-        // TODO completar
+	
+	    panelMapa = new PanelMapaVisualizar( );
+	    panelMapa.actualizarMapa( restaurantes );
+	    add( panelMapa, BorderLayout.CENTER );
+
+
+	    JPanel panelRadios = new JPanel( );
+	    radioTodos = new JRadioButton( "Todos" );
+	    radioTodos.setActionCommand( TODOS );
+	    radioTodos.addActionListener( this );
+	    radioVisitados = new JRadioButton( "Visitados" );
+	    radioVisitados.setActionCommand( VISITADOS );
+	    radioVisitados.addActionListener( this );
+
+	    ButtonGroup grupo = new ButtonGroup( );
+	    grupo.add( radioTodos );
+	    grupo.add( radioVisitados );
+
+	    radioTodos.setSelected( true );
+
+	    panelRadios.add( radioTodos );
+	    panelRadios.add( radioVisitados );
+
+	    add( panelRadios, BorderLayout.SOUTH );
 
         // Termina de configurar la ventana y la muestra
         pack( );

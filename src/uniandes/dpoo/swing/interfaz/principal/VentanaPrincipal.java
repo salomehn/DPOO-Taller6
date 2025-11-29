@@ -48,23 +48,21 @@ public class VentanaPrincipal extends JFrame
         this.mundo = elDiario;
         setLayout( new BorderLayout( ) );
 
-        // Configura los componentes de la ventana
-        pBotones = new PanelBotones( this );
+        pBotones = new PanelBotones(this);
         add( pBotones, BorderLayout.NORTH );
 
-        pLista = new PanelLista( this );
-        add( pLista );
+        pLista = new PanelLista(this);
+        add(pLista);
 
         pDetalles = new PanelDetallesRestaurante( );
         add( pDetalles, BorderLayout.SOUTH );
 
-        // Actualiza los restaurantes que se muestran
         actualizarRestaurantes( );
 
         // Termina de configurar la ventana
         setTitle( "Restaurantes" );
         setDefaultCloseOperation( EXIT_ON_CLOSE );
-        setSize( 400, 600 );
+        setSize(400, 600);
         setLocationRelativeTo( null );
         setVisible( true );
     }
@@ -86,7 +84,12 @@ public class VentanaPrincipal extends JFrame
      */
     public void mostrarVentanaMapa( )
     {
-        // TODO completar mostrarVentanaMapa
+    	if (ventanaMapa == null || !ventanaMapa.isVisible()) {
+            ventanaMapa = new VentanaMapa(this, getRestaurantes(true));
+            ventanaMapa.setVisible(true);
+        } else {
+            ventanaMapa.toFront( );
+        	}
     }
 
     /**
@@ -98,8 +101,12 @@ public class VentanaPrincipal extends JFrame
      * @param visitado Indica si el nuevo restaurante ya fue visitado o no
      */
     public void agregarRestaurante( String nombre, int calificacion, int x, int y, boolean visitado )
-    {
-        // TODO completar agregarRestaurante
+    {    	
+    	Restaurante nuevo = new Restaurante( nombre, calificacion, x, y, visitado );
+	    mundo.agregarRestaurante( nuevo );
+	    actualizarRestaurantes();
+	    
+	    pLista.seleccionarRestaurante(nuevo);
     }
 
     /**
@@ -120,7 +127,13 @@ public class VentanaPrincipal extends JFrame
     private void actualizarRestaurantes( )
     {
         List<Restaurante> todos = this.mundo.getRestaurantes( true );
-        // TODO completar actualizarRestaurantes
+        pLista.actualizarRestaurantes( todos );
+
+        if( !todos.isEmpty( ) )
+        {
+            pDetalles.actualizarRestaurante(todos.get(0));
+            pLista.seleccionarRestaurante(todos.get(0)) ;
+        }
     }
 
     /**
@@ -143,7 +156,7 @@ public class VentanaPrincipal extends JFrame
         elDiario.agregarRestaurante( new Restaurante( "Lord of the Wings", 5, 170, 210, true ) );
         elDiario.agregarRestaurante( new Restaurante( "Nacho Business", 2, 350, 170, false ) );
         elDiario.agregarRestaurante( new Restaurante( "Thai Tanic", 1, 110, 100, false ) );
-        elDiario.agregarRestaurante( new Restaurante( "Planet of the Creppes", 3, 400, 400, true ) );
+        elDiario.agregarRestaurante( new Restaurante( "Planet of the Creppes", 3, 400, 400, true ));
 
         new VentanaPrincipal( elDiario );
     }

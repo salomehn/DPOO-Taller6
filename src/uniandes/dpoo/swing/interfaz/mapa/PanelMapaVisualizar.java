@@ -36,10 +36,28 @@ public class PanelMapaVisualizar extends JPanel
     @Override
     public void paint( Graphics g )
     {
-        super.paint( g );
-        Graphics2D g2d = ( Graphics2D )g;
-
-     // TODO completar y hacer que se vean los nombres de todos los restaurantes en el mapa
+        super.paint(g);
+        Graphics2D g2d = (Graphics2D) g;
+        
+        if (restaurantes != null) {
+            for (Restaurante restaurante : restaurantes) {
+            	
+                int x = restaurante.getX();
+                int y = restaurante.getY();
+                
+                if(restaurante.isVisitado( ))
+                {
+                    g2d.setColor( Color.RED );
+                    g2d.fillOval(x - 3, y - 3, 7, 7);
+                } else {
+                    g2d.setColor( Color.BLUE );
+                    g2d.fillOval(x - 3, y - 3, 7, 7);
+                }
+            
+                g2d.setColor( Color.BLACK );
+                g2d.drawString(restaurante.getNombre(), x + 5, y);
+            }
+        }
     }
 
     /**
